@@ -1,5 +1,7 @@
 # Drum Audio to MIDI (Logic Pro + Google Colab / YourMT3)
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarukiKamiyo/drum-to-midi-colab/blob/main/drum_to_midi.ipynb)
+
 Logic Pro の **Stem Splitter** で分離したドラム音源（`.wav`）を、Google Colab（無料GPU）上の **YourMT3+** を使って MIDI（`.mid`）に変換するためのノートブックです。
 
 ---
@@ -20,16 +22,10 @@ Logic Pro の **Stem Splitter** で分離したドラム音源（`.wav`）を、
 
 ## GitHub から直接 Google Colab で開く方法
 
-このリポジトリを自分の GitHub にプッシュしたら、以下のURLの `<ユーザー名>` と `<リポジトリ名>` を書き換えるだけで、ワンクリックで Colab を起動できます。
+上部の **「Open in Colab」バッジ**、または以下の URL からワンクリックで Google Colab を起動できます。
 
 ```text
-https://colab.research.google.com/github/<ユーザー名>/<リポジトリ名>/blob/main/drum_to_midi.ipynb
-```
-
-README にバッジとして貼っておくと便利です：
-
-```markdown
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/<ユーザー名>/<リポジトリ名>/blob/main/drum_to_midi.ipynb)
+https://colab.research.google.com/github/HarukiKamiyo/drum-to-midi-colab/blob/main/drum_to_midi.ipynb
 ```
 
 ---
