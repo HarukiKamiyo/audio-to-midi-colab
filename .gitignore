@@ -1,0 +1,22 @@
+# 音声・MIDIファイル（容量が大きく差分管理に向かないため除外）
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aiff
+*.aif
+*.ogg
+*.mid
+*.midi
+
+# Jupyter / Colab の一時ファイル
+.ipynb_checkpoints/
+
+# Python 関連
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store
