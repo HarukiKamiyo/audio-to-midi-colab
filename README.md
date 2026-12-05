@@ -1,27 +1,43 @@
-# Audio to MIDI (Logic Pro + Google Colab / YourMT3+ × Google Drive)
+# Drum to MIDI (Logic Pro + Google Colab / YourMT3+ × Google Drive)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarukiKamiyo/audio-to-midi-colab/blob/main/audio_to_midi.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarukiKamiyo/audio-to-midi-colab/blob/main/drum_to_midi.ipynb)
 
-Logic Pro の **Stem Splitter** で分離したドラム・ベース・ギター音源（または原曲そのままの音声ファイル）を、Google Colab（無料 GPU）上の **YourMT3+** を使って MIDI（`.mid`）に一括変換するためのノートブックです。
+Logic Pro の **Stem Splitter** で分離した **ドラム音源**（`.wav` / `.mp3` / `.m4a` / `.flac`）を、Google Colab 上の **YourMT3+** を使って **ドラム専用 MIDI（GM チャンネル10）** に一括変換するためのノートブックです。
 
 **Google Drive 連携** に対応しているため、スマホからでも「音源を Drive に入れる → Colab で全セル実行」だけで変換できます。
 
 ---
 
-## 全体のワークフロー
+## パート別の役割分担（このリポジトリの方針）
 
-1. **音源の準備（Mac / スマホ）**
-   - Logic Pro の **「プロセッシング」→「ステムスプリッター」** などで分離したドラム・ベース・ギター音源（または原曲ファイル）を書き出す
-   - Google Drive の **`マイドライブ/audio-to-midi/input`** に音源（`.wav` / `.mp3` / `.m4a` / `.flac` など）を入れる
+| パート | 使用ツール | 理由 |
+| --- | --- | --- |
+| **ドラム** | **Logic Pro (Stem Splitter) → Google Colab (YourMT3+)** | アタック判定が得意な YourMT3+ で高精度に MIDI 化し、ドラムトラック（`is_drum=True`）だけ抽出して Drum Kit Designer に流し込む |
+| **ベース** | **Logic Pro 標準機能のみ (Stem Splitter → Flex Pitch)** | 単音楽器のため、ローカル完結で 1 トラックの MIDI ＆ 4弦ベース TAB 譜を作成可能（手順は下記ドキュメント参照） |
+| **ギター** | **Logic Pro (Stem Splitter) で分離して耳コピ** | 歪みギター・パワーコードは自動 MIDI 化が不向きなため、分離音源をガイドにして耳コピする |
+
+---
+
+## ドラム MIDI 化の全体ワークフロー
+
+1. **ドラム音源の準備（Logic Pro → Google Drive）**
+   - Logic Pro の **「プロセッシング」→「Stem Splitter」** でドラムを分離し、`.wav`（16-bit / 44.1kHz、ノーマライズ：オフ推奨）で書き出す
+   - Google Drive の **`マイドライブ/audio-to-midi/input`** にドラム音源を入れる
      - ※ フォルダが存在しない場合は、Colab の初回実行時に自動作成されます
-2. **Google Colab（このリポジトリの `audio_to_midi.ipynb`）**
-   - ランタイムを **T4 GPU** に設定し、**「ランタイム」→「すべてのセルを実行」** を実行（スマホからでも操作可能）
-   - `input` フォルダ内の未変換ファイルをまとめて MIDI 化し、**`マイドライブ/audio-to-midi/output`** に自動保存します
-     - **`曲名.mid`**：全トラック入りの MIDI（ギター・ベース・原曲まるごとの場合はこちら）
-     - **`曲名_drums_only.mid`**：ドラムトラックのみ抽出した MIDI（ドラムが検出された場合のみ自動作成）
+2. **Google Colab（このリポジトリの `drum_to_midi.ipynb`）**
+   - ランタイムを **GPU（T4 / L4 / A100 等）** に設定し、**「ランタイム」→「すべてのセルを実行」** を実行（スマホからでも操作可能）
+   - `input` フォルダ内の未変換ファイルをまとめて採譜し、**ドラムトラック（`is_drum=True`）だけ抽出した MIDI（`曲名_drums.mid`）** を **`マイドライブ/audio-to-midi/output`** に自動保存します
+     - ※ 元のファイル名がすでに `_drums` で終わっている場合は重複させず `曲名.mid` として保存します
 3. **Logic Pro（仕上げ）**
-   - Google Drive の `output` フォルダから `.mid` を取得し、Logic Pro のソフトウェア音源トラック（ドラムなら **Drum Kit Designer** など）にドラッグ＆ドロップ
+   - Google Drive の `output` フォルダから `.mid` を取得し、Logic Pro の **Drum Kit Designer** トラックにドラッグ＆ドロップ
    - 曲の BPM に合わせて微調整して完成
+
+---
+
+## 関連ドキュメント
+
+- **[Logic Pro でベース音源を MIDI 化して TAB 譜（スコア）を作成する方法](docs/logic_pro_bass_to_tab.md)**
+  - Stem Splitter → Flex Pitch → MIDI トラック作成 → クオンタイズ調整 → `TAB ベース4`（数字表示）にするまでの手順
 
 ---
 
@@ -30,7 +46,7 @@ Logic Pro の **Stem Splitter** で分離したドラム・ベース・ギター
 上部の **「Open in Colab」バッジ**、または以下の URL からワンクリックで Google Colab を起動できます。
 
 ```text
-https://colab.research.google.com/github/HarukiKamiyo/audio-to-midi-colab/blob/main/audio_to_midi.ipynb
+https://colab.research.google.com/github/HarukiKamiyo/audio-to-midi-colab/blob/main/drum_to_midi.ipynb
 ```
 
 ---
